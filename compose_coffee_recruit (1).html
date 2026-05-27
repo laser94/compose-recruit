@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>컴포즈커피 직영점 파트타이머 채용</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD700;
+    --yellow-dark: #F5C800;
+    --black: #1A1A1A;
+    --white: #FFFFFF;
+    --gray: #F5F5F5;
+    --gray-mid: #E0E0E0;
+    --text-sub: #555;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #f9f7f2;
+    color: var(--black);
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--yellow);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 240px; height: 240px;
+    background: rgba(0,0,0,0.04);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--black);
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--black);
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 span {
+    display: block;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .hero p {
+    font-size: 14px;
+    color: rgba(0,0,0,0.65);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SECTIONS */
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 16px 100px;
+  }
+
+  .section {
+    background: var(--white);
+    border-radius: 16px;
+    margin-top: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .section-header {
+    background: var(--black);
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-header .icon { font-size: 15px; }
+
+  .section-body { padding: 20px; }
+
+  /* 모집내용 테이블 */
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table tr { border-bottom: 1px solid var(--gray-mid); }
+  .info-table tr:last-child { border-bottom: none; }
+  .info-table th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+    padding: 14px 0 14px 0;
+    width: 80px;
+    vertical-align: top;
+  }
+  .info-table td {
+    font-size: 13px;
+    padding: 14px 0;
+    vertical-align: top;
+    line-height: 1.6;
+    color: var(--black);
+  }
+
+  /* 담당업무 */
+  .duty-group { margin-bottom: 16px; }
+  .duty-group:last-child { margin-bottom: 0; }
+  .duty-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 8px;
+    padding-left: 10px;
+    border-left: 3px solid var(--yellow);
+  }
+  .duty-list { list-style: none; padding: 0; }
+  .duty-list li {
+    font-size: 13px;
+    color: var(--text-sub);
+    padding: 4px 0 4px 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .duty-list li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--yellow-dark);
+    font-weight: 900;
+  }
+
+  /* 우대사항 */
+  .prefer-list { list-style: none; }
+  .prefer-list li {
+    font-size: 13px;
+    color: var(--text-sub);
+    padding: 7px 0 7px 28px;
+    position: relative;
+    border-bottom: 1px solid var(--gray);
+    line-height: 1.5;
+  }
+  .prefer-list li:last-child { border-bottom: none; }
+  .prefer-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--black);
+    font-weight: 900;
+    font-size: 13px;
+    background: var(--yellow);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 8px;
+    font-size: 10px;
+    text-align: center;
+    line-height: 20px;
+  }
+
+  /* 채용절차 */
+  .process {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .process-step {
+    flex: 1;
+    text-align: center;
+  }
+  .step-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 8px;
+    box-shadow: 0 3px 10px rgba(255,215,0,0.4);
+  }
+  .step-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .process-arrow {
+    color: var(--gray-mid);
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: -16px;
+  }
+
+  /* 근무지 */
+  .store-list { list-style: none; }
+  .store-list li {
+    font-size: 13px;
+    padding: 8px 0 8px 24px;
+    position: relative;
+    border-bottom: 1px solid var(--gray);
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+  .store-list li:last-child { border-bottom: none; }
+  .store-list li::before {
+    content: '📍';
+    position: absolute;
+    left: 0;
+    font-size: 12px;
+    top: 8px;
+  }
+  .store-note {
+    font-size: 12px;
+    color: #999;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--gray);
+    border-radius: 8px;
+    line-height: 1.5;
+  }
+
+  /* 근무조건 */
+  .condition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .condition-card {
+    background: var(--gray);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .condition-card.full { grid-column: 1 / -1; }
+  .condition-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .condition-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.4;
+  }
+  .condition-value.highlight {
+    color: #B8960C;
+    font-size: 16px;
+  }
+  .condition-sub {
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .schedule-row:last-child { margin-bottom: 0; }
+  .schedule-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--yellow);
+    color: var(--black);
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    min-width: 42px;
+    text-align: center;
+  }
+  .schedule-time {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+  }
+
+  /* CTA 버튼 */
+  .cta-wrap {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    padding: 16px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+  .cta-btn {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    text-align: center;
+    padding: 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(255,215,0,0.5);
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .cta-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px rgba(255,215,0,0.4);
+  }
+  .cta-sub {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 6px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">COMPOSE COFFEE</div>
+  <h1>
+    <span>직영점 파트타이머</span>
+    채용 안내
+  </h1>
+  <p>커피를 커피답게, 컴포즈커피<br>새로운 커피 문화를 선도할 동료를 찾습니다</p>
+</div>
+
+<div class="container">
+
+  <!-- 모집내용 -->
+  <div class="section">
+    <div class="section-header"><span class="icon">📋</span> 모집내용</div>
+    <div class="section-body">
+      <table class="info-table">
+        <tr>
+          <th>모집직무</th>
+          <td>파트타이머</td>
+        </tr>
+        <tr>
+          <th>모집인원</th>
+          <td>[00명]</td>
+        </tr>
+        <tr>
+          <th>채용형태</th>
+          <td>계약직 / 시급제</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 담당업무 -->
+  <div class="section">
+    <div class="section-header"><span class="icon">☕</span> 담당업무</div>
+    <div class="section-body">
+      <div class="duty-group">
+        <div class="duty-title">음료 제조 및 고객 응대</div>
+        <ul class="duty-list">
+          <li>메뉴별 레시피 기준에 따른 음료 제조 및 품질 유지</li>
+          <li>카운터 접객, 주문 접수 및 결제 처리</li>
+          <li>앱오더(모바일 주문) 및 배달 플랫폼 주문 처리·운영</li>
+        </ul>
+      </div>
+      <div class="duty-group">
+        <div class="duty-title">매장 운영 지원</div>
+        <ul class="duty-list">
+          <li>매장 내·외부 위생·청결 기준 준수 및 일상 관리</li>
+          <li>식품 안전 기준에 따른 재료 보관 및 유통기한 관리</li>
+          <li>영업 전·후 오픈/마감 업무 수행</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 우대사항 -->
+  <div class="section">
+    <div class="section-header"><span class="icon">⭐</span> 우대사항</div>
+    <div class="section-body">
+      <ul class="prefer-list">
+        <li>컴포즈커피 매장 근무 경험이 있으신 분</li>
+        <li>밝고 친절한 고객 응대가 가능하신 분</li>
+        <li>팀원과 원활한 소통 및 협력이 가능하신 분</li>
+        <li>책임감 있고 성실하게 근무 가능하신 분</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 채용절차 -->
+  <div class="section">
+    <div class="section-header"><span class="icon">🔄</span> 채용절차</div>
+    <div class="section-body">
+      <div class="process">
+        <div class="process-step">
+          <div class="step-circle">📝</div>
+          <div class="step-label">간편접수</div>
+        </div>
+        <div class="process-arrow">›</div>
+        <div class="process-step">
+          <div class="step-circle">🤝</div>
+          <div class="step-label">매장 인터뷰</div>
+        </div>
+        <div class="process-arrow">›</div>
+        <div class="process-step">
+          <div class="step-circle">🎉</div>
+          <div class="step-label">최종합격</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 근무지 -->
+  <div class="section">
+    <div class="section-header"><span class="icon">📍</span> 근무지 <span style="font-weight:400;font-size:11px;margin-left:6px;">희망근무지 선택가능</span></div>
+    <div class="section-body">
+      <ul class="store-list">
+        <li>컴포즈커피 성수 직영점 (성동구 성수일로 12길 26)</li>
+        <li>컴포즈커피 HD올림픽 셀프주유소점 (송파구 위례성대로 188)</li>
+        <li>컴포즈커피 HD양화교 셀프주유소점 (강서구 공항대로 653)</li>
+        <li>컴포즈커피 수원인계점 (수원시 팔달구 권광로 191)</li>
+        <li>컴포즈커피 강남보건소점 (강남구 선릉로 655)</li>
+        <li>컴포즈커피 신대방역점 (관악구 신사로 102)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 근무조건 -->
+  <div class="section">
+    <div class="section-header"><span class="icon">📅</span> 근무조건</div>
+    <div class="section-body">
+      <div class="condition-grid">
+        <div class="condition-card">
+          <div class="condition-label">근무요일</div>
+          <div class="condition-value">주 2일 ~ 5일</div>
+          <div class="condition-sub">주말 포함 스케줄 근무</div>
+        </div>
+        <div class="condition-card">
+          <div class="condition-label">시급</div>
+          <div class="condition-value highlight">10,320원</div>
+          <div class="condition-sub">연장·야간·휴일·주휴수당 별도</div>
+        </div>
+        <div class="condition-card full">
+          <div class="condition-label">근무시간 (스케줄제)</div>
+          <div style="margin-top:8px;">
+            <div class="schedule-row">
+              <span class="schedule-tag">오픈</span>
+              <span class="schedule-time">07:00 ~ 16:00</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-tag">미들</span>
+              <span class="schedule-time">09:00 ~ 18:00</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-tag">마감</span>
+              <span class="schedule-time">13:00 ~ 22:00</span>
+            </div>
+          </div>
+          <div class="condition-sub" style="margin-top:10px;">※ 매장 운영 상황에 따라 근무시간은 일부 변동될 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 고정 CTA 버튼 -->
+<div class="cta-wrap">
+  <a class="cta-btn" href="https://forms.gle/oYGCggh3xm2MRqTK7" target="_blank">
+    ✏️ 지금 바로 간편지원하기
+  </a>
+  <div class="cta-sub">버튼을 누르면 지원 폼으로 이동합니다</div>
+</div>
+
+</body>
+</html>
